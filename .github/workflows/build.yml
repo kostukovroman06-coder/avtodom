@@ -1,0 +1,138 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Инструменты
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis xvfb mesa-utils libgl1-mesa-dri imagemagick
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          sudo unzip -q /tmp/godot.zip -d /opt/godot
+          sudo ln -s /opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
+          unzip -q /tmp/templates.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          cat > ~/.config/godot/editor_settings-${GODOT_VERSION%.*}.tres <<CFG
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          CFG
+
+      - name: Маршрут и RuStore
+        run: |
+          mkdir -p ci build/windows
+          touch build/.gdignore ci/.gdignore
+          python3 tools/fetch_route.py 2>&1 | tee ci/route.log
+          bash tools/setup_rustore.sh 2>&1 | tee ci/rustore.log
+          godot --headless --path . --import 2>&1 | tee ci/import.log || true
+
+      - name: Проверка игры и снимки
+        continue-on-error: true
+        run: |
+          SHOTS_DIR="$PWD/ci/shots" timeout 420 xvfb-run -a -s "-screen 0 1600x720x24" \
+            godot --path . --rendering-method gl_compatibility --audio-driver Dummy \
+            --resolution 1600x720 -- --autotest > ci/test.log 2>&1
+          echo "exit=$?" >> ci/test.log
+          for f in ci/shots/*.png; do convert "$f" -resize 960x -quality 78 "${f%.png}.jpg" && rm "$f"; done
+
+      - name: Android APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+        run: |
+          set -o pipefail
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > /tmp/release.keystore
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/tmp/release.keystore
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$KEYSTORE_ALIAS"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KEYSTORE_PASSWORD"
+            mode=release
+          else
+            keytool -genkeypair -keystore /tmp/debug.keystore -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+            export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=/tmp/debug.keystore
+            export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+            export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+            mode=debug
+          fi
+          echo "APK mode: $mode" | tee ci/apk.log
+          godot --headless --path . --install-android-build-template --export-$mode Android build/avtodom.apk 2>&1 | tee -a ci/apk.log
+          test -s build/avtodom.apk
+          ls -l build/avtodom.apk | tee -a ci/apk.log
+
+      - name: Windows и установщик
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          godot --headless --path . --export-release Windows build/windows/Avtodom.exe 2>&1 | tee ci/windows.log
+          test -s build/windows/Avtodom.exe
+          makensis -INPUTCHARSET UTF8 installer/installer.nsi | tail -20 | tee -a ci/windows.log
+
+      - name: Релиз
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v0.1.${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" build/avtodom.apk build/avtodom-setup.exe \
+            --title "Сборка $tag" --notes "Автоматическая сборка" --latest
+
+      - name: Сайт
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -r site /tmp/site
+          for f in ci/shots/1_cab.jpg ci/shots/3_chase.jpg ci/shots/7_night.jpg; do
+            [ -f "$f" ] && cp "$f" /tmp/site/
+          done
+          cd /tmp/site
+          git init -q -b gh-pages
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm site
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      - name: Отчёт о сборке
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d ci ] || exit 0
+          echo "job=${{ job.status }} run=${GITHUB_RUN_NUMBER} sha=${GITHUB_SHA}" > ci/status.txt
+          cp -r ci /tmp/report
+          rm -f /tmp/report/.gdignore
+          cd /tmp/report
+          git init -q -b ci-report
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm report
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-report

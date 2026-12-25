@@ -1,0 +1,6 @@
+.godot/
+build/
+ci/
+android/
+addons/RuStore*/
+*.keystore
