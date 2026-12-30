@@ -58,11 +58,13 @@ jobs:
       - name: Проверка игры и снимки
         continue-on-error: true
         run: |
+          code=0
           SHOTS_DIR="$PWD/ci/shots" timeout 600 xvfb-run -a -s "-screen 0 1600x720x24" \
             godot --path . --rendering-method gl_compatibility --audio-driver Dummy \
-            --resolution 1600x720 -- --autotest > ci/test.log 2>&1
-          echo "exit=$?" >> ci/test.log
+            --resolution 1600x720 -- --autotest > ci/test.log 2>&1 || code=$?
+          echo "exit=$code" >> ci/test.log
           for f in ci/shots/*.png; do convert "$f" -resize 960x -quality 78 "${f%.png}.jpg" && rm "$f"; done
+          exit $code
 
       - name: Android APK
         env:
@@ -113,7 +115,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp -r site /tmp/site
-          for f in ci/shots/1_cab.jpg ci/shots/3_chase.jpg ci/shots/7_night.jpg; do
+          for f in ci/shots/1_cab.jpg ci/shots/3_chase.jpg ci/shots/8_headlights.jpg; do
             [ -f "$f" ] && cp "$f" /tmp/site/
           done
           cd /tmp/site

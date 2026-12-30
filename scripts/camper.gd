@@ -136,7 +136,7 @@ func _button(parent: Node3D, key: String, action: String, title: String, pos: Ve
 	return holder
 
 func _caption(parent: Node3D, text: String, pos: Vector3) -> void:
-	MK.label(parent, text, pos, 0.022, Color(0.9, 0.95, 1.0), Vector3(0, PI, 0))
+	MK.label(parent, text, pos - Vector3(0, 0, 0.022), 0.022, Color(0.9, 0.95, 1.0), Vector3(0, PI, 0))
 
 func _build_cab() -> void:
 	var seat := MK.mat(Color(0.14, 0.16, 0.22), 0.95)
@@ -197,12 +197,12 @@ func _build_dash() -> void:
 	_gauge("temp", "°C", Vector3(0.26, 1.135, 2.135), 0.047)
 	_lamp("left", "◄", Vector3(0.66, 1.23, 2.13), Color(0.2, 1.0, 0.3))
 	_lamp("right", "►", Vector3(0.44, 1.23, 2.13), Color(0.2, 1.0, 0.3))
-	_lamp("check", "CHECK", Vector3(0.74, 1.01, 2.08), Color(1.0, 0.65, 0.1))
-	_lamp("oil", "МАСЛО", Vector3(0.62, 1.01, 2.08), Color(1.0, 0.2, 0.1))
-	_lamp("batt", "АКБ", Vector3(0.51, 1.01, 2.08), Color(1.0, 0.2, 0.1))
-	_lamp("fuel", "БЕНЗ", Vector3(0.41, 1.01, 2.08), Color(1.0, 0.65, 0.1))
-	_lamp("brake", "(P)", Vector3(0.31, 1.01, 2.08), Color(1.0, 0.2, 0.1))
-	_lamp("beam", "ДАЛЬНИЙ", Vector3(0.86, 1.01, 2.08), Color(0.3, 0.6, 1.0))
+	_lamp("check", "CHECK", Vector3(0.74, 1.015, 2.06), Color(1.0, 0.65, 0.1))
+	_lamp("oil", "МАСЛО", Vector3(0.62, 1.015, 2.06), Color(1.0, 0.2, 0.1))
+	_lamp("batt", "АКБ", Vector3(0.51, 1.015, 2.06), Color(1.0, 0.2, 0.1))
+	_lamp("fuel", "БЕНЗ", Vector3(0.41, 1.015, 2.06), Color(1.0, 0.65, 0.1))
+	_lamp("brake", "(P)", Vector3(0.31, 1.015, 2.06), Color(1.0, 0.2, 0.1))
+	_lamp("beam", "ДАЛЬНИЙ", Vector3(0.86, 1.015, 2.06), Color(0.3, 0.6, 1.0))
 	lcd = MK.label(self, "", Vector3(0.55, 1.065, 2.125), 0.022, Color(0.5, 0.9, 1.0), Vector3(0, PI, 0))
 
 	# Левая панель: свет и стёкла.
@@ -327,6 +327,9 @@ func _build_exterior() -> void:
 	MK.area(self, "battery", "Аккумулятор", "out", Vector3(0.35, 0.3, 0.3), Vector3(-0.65, 0.88, 2.7))
 	hood_node = MK.node(self, Vector3(0, 0.98, 2.38))
 	MK.box(hood_node, Vector3(2.26, 0.05, 0.66), Vector3(0, 0, 0.33), paint)
+	MK.box(hood_node, Vector3(2.26, 0.31, 0.04), Vector3(0, -0.17, 0.65), paint)
+	for x in [-1.11, 1.11]:
+		MK.box(hood_node, Vector3(0.04, 0.31, 0.66), Vector3(x, -0.17, 0.33), paint)
 	MK.area(self, "hood", "Капот", "out", Vector3(2.0, 0.22, 0.15), Vector3(0, 0.52, 3.08))
 	# Бамперы, решётка, номера.
 	for z in [3.05, -3.05]:
@@ -722,7 +725,7 @@ func _process(delta: float) -> void:
 
 	for spot in head_lights:
 		spot.visible = lights > 0 and State.fuse_ok and State.battery > 0.01
-		spot.light_energy = 24.0 if lights == 2 else 14.0
+		spot.light_energy = 16.0 if lights == 2 else 9.0
 		spot.spot_range = 90.0 if lights == 2 else 50.0
 		spot.rotation.x = -0.03 if lights == 2 else -0.1
 	cabin_lamp.visible = interior_light and State.battery > 0.01

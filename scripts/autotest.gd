@@ -41,7 +41,7 @@ func _tap(area_action: String) -> bool:
 func _road_light() -> float:
 	await RenderingServer.frame_post_draw
 	var img: Image = get_viewport().get_texture().get_image()
-	var p: Vector3 = game.camper.global_transform * Vector3(0.0, 0.0, 12.0)
+	var p: Vector3 = game.camper.global_transform * Vector3(-3.5, -0.4, 22.0)
 	var c: Vector2 = game.camera.unproject_position(p)
 	var k: Vector2 = Vector2(img.get_size()) / get_viewport().get_visible_rect().size
 	var sum := 0.0
@@ -108,6 +108,7 @@ func _run() -> void:
 	await _shot("6_gas")
 
 	State.hour = 23.0
+	camper.hood_open = false
 	camper.lights = 2
 	game.weather.set_kind(2)
 	game._set_mode("driver")
@@ -141,9 +142,10 @@ func _run() -> void:
 	var to_car: Vector3 = camper.global_position - front
 	game.yaw = atan2(-to_car.x, -to_car.z)
 	game.pitch = -0.2
-	camper.act("hood")
+	camper.hood_open = true
 	await _wait(2.0)
 	await _shot("9_repair")
+	camper.hood_open = false
 	for i in range(6):
 		_tap("wheel:0")
 		await _wait(0.2)
@@ -151,6 +153,7 @@ func _run() -> void:
 
 	# Вид на телефоне с сенсорными кнопками.
 	game.hud.touch = true
+	game.mode = "salon"
 	game._set_mode("driver")
 	await _wait(1.0)
 	await _shot("10_phone")
