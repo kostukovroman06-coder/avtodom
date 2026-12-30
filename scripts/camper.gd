@@ -40,6 +40,7 @@ var head_lights: Array = []
 var turn_lamps := {-1: [], 1: []}
 var tail_mats: Array = []
 var cabin_lamp: OmniLight3D
+var dash_lamp: OmniLight3D
 var door_node: Node3D
 var hood_node: Node3D
 var fuel_node: Node3D
@@ -157,6 +158,12 @@ func _build_cab() -> void:
 	cabin_lamp.omni_range = 4.0
 	cabin_lamp.light_color = Color(1.0, 0.86, 0.65)
 	add_child(cabin_lamp)
+	dash_lamp = OmniLight3D.new()
+	dash_lamp.position = Vector3(0.3, 1.35, 1.75)
+	dash_lamp.omni_range = 1.1
+	dash_lamp.light_color = Color(0.55, 0.85, 0.75)
+	dash_lamp.light_energy = 0.5
+	add_child(dash_lamp)
 	_button(self, "dome", "dome", "Свет в салоне", Vector3(0, 2.1, 1.9), Color(0.85, 0.85, 0.8))
 
 func _gauge(key: String, title: String, pos: Vector3, radius: float) -> void:
@@ -244,7 +251,7 @@ func _build_dash() -> void:
 	MK.area(handbrake_node, "handbrake", "Ручной тормоз", "in", Vector3(0.12, 0.14, 0.45), Vector3(0, 0, 0.22))
 
 	# Руль с клаксоном.
-	var column := MK.node(self, Vector3(0.55, 0.93, 1.99), Vector3(-0.42, 0, 0))
+	var column := MK.node(self, Vector3(0.55, 0.87, 1.99), Vector3(-0.42, 0, 0))
 	steering_node = MK.node(column, Vector3.ZERO)
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.17
@@ -339,6 +346,7 @@ func _build_exterior() -> void:
 		spot.light_color = Color(1.0, 0.94, 0.8)
 		spot.spot_angle = 32.0
 		spot.spot_range = 45.0
+		spot.spot_attenuation = 0.2
 		add_child(spot)
 		head_lights.append(spot)
 		var tail := StandardMaterial3D.new()
@@ -714,10 +722,11 @@ func _process(delta: float) -> void:
 
 	for spot in head_lights:
 		spot.visible = lights > 0 and State.fuse_ok and State.battery > 0.01
-		spot.light_energy = 6.0 if lights == 2 else 3.0
-		spot.spot_range = 80.0 if lights == 2 else 40.0
+		spot.light_energy = 24.0 if lights == 2 else 14.0
+		spot.spot_range = 90.0 if lights == 2 else 50.0
 		spot.rotation.x = -0.03 if lights == 2 else -0.1
 	cabin_lamp.visible = interior_light and State.battery > 0.01
+	dash_lamp.visible = (engine_on or lights > 0) and State.battery > 0.01
 
 	needles["speed"].rotation.z = -lerpf(2.3, -2.3, clampf(speed_kmh / 160.0, 0.0, 1.0))
 	needles["rpm"].rotation.z = -lerpf(2.3, -2.3, clampf(rpm / 6000.0, 0.0, 1.0))

@@ -20,7 +20,7 @@ func _ready() -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.glow_enabled = true
 	env.glow_intensity = 0.6
@@ -99,7 +99,7 @@ func step(delta: float, camera_pos: Vector3) -> void:
 	var dusk := clampf(1.0 - absf(height) * 3.0, 0.0, 1.0)
 	var cloud := 0.0 if kind == 0 else 1.0
 	sun.rotation = Vector3(-maxf(asin(clampf(height, -1.0, 1.0)) * 0.8, 0.12), angle * 0.6 - 0.9, 0)
-	sun.light_energy = maxf(day * (1.3 - cloud * 0.8), 0.06)
+	sun.light_energy = maxf(day * (1.3 - cloud * 0.8) * (0.6 if winter else 1.0), 0.06)
 	sun.light_color = Color(1.0, 0.96, 0.9).lerp(Color(1.0, 0.55, 0.3), dusk) if day > 0.05 else Color(0.5, 0.6, 1.0)
 	var top := Color(0.2, 0.42, 0.75).lerp(Color(0.45, 0.48, 0.53), cloud)
 	var horizon := Color(0.66, 0.76, 0.88).lerp(Color(0.62, 0.64, 0.67), cloud).lerp(Color(0.95, 0.5, 0.3), dusk * (1.0 - cloud))
@@ -110,6 +110,7 @@ func step(delta: float, camera_pos: Vector3) -> void:
 	sky_mat.ground_bottom_color = sky_mat.sky_horizon_color.darkened(0.6)
 	env.fog_light_color = sky_mat.sky_horizon_color
 	env.fog_density = 0.0025 + precipitation * 0.006
-	env.ambient_light_energy = lerpf(0.5, 1.0, day)
+	env.ambient_light_color = Color(0.16, 0.2, 0.34).lerp(Color(0.62, 0.67, 0.76), day)
+	env.ambient_light_energy = 0.7 if winter else 1.0
 	outside_temp = (-12.0 if winter else 14.0) + day * 8.0 - cloud * 3.0
 	Sound.rain = precipitation if not winter else 0.0

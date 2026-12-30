@@ -27,8 +27,8 @@ func set_winter(value: bool) -> void:
 	winter = value
 	var ramp: Gradient = (grass.albedo_texture as NoiseTexture2D).color_ramp
 	if winter:
-		ramp.set_color(0, Color(0.72, 0.76, 0.82))
-		ramp.set_color(1, Color(0.95, 0.96, 0.98))
+		ramp.set_color(0, Color(0.5, 0.55, 0.64))
+		ramp.set_color(1, Color(0.74, 0.77, 0.83))
 	else:
 		ramp.set_color(0, Color(0.16, 0.27, 0.09))
 		ramp.set_color(1, Color(0.32, 0.42, 0.14))
@@ -262,14 +262,16 @@ func _scatter_trees(node: Node3D, center: Vector2, d0: float, rng: RandomNumberG
 		var basis := Basis().scaled(Vector3(s, s, s))
 		if rng.randf() < 0.55:
 			trunks_dark.append(Transform3D(basis, p + Vector3(0, 1.5 * s, 0)))
-			pines.append(Transform3D(basis, p + Vector3(0, 4.6 * s, 0)))
+			pines.append(Transform3D(basis, p + Vector3(0, 3.9 * s, 0)))
+			pines.append(Transform3D(basis * Basis().scaled(Vector3(0.75, 0.75, 0.75)), p + Vector3(0, 5.7 * s, 0)))
+			pines.append(Transform3D(basis * Basis().scaled(Vector3(0.5, 0.5, 0.5)), p + Vector3(0, 7.1 * s, 0)))
 		else:
 			trunks_white.append(Transform3D(basis, p + Vector3(0, 1.5 * s, 0)))
 			leaves.append(Transform3D(basis, p + Vector3(0, 4.3 * s, 0)))
 		if off < 16.0:
 			MK.body_box(body, Vector3(0.4, 3.0, 0.4), p + Vector3(0, 1.5, 0))
-	var pine_color := Color(0.55, 0.66, 0.66) if winter else Color(0.07, 0.2, 0.1)
-	var leaf_color := Color(0.78, 0.8, 0.82) if winter else Color(0.27, 0.45, 0.13)
+	var pine_color := Color(0.2, 0.32, 0.3) if winter else Color(0.07, 0.2, 0.1)
+	var leaf_color := Color(0.46, 0.45, 0.47) if winter else Color(0.27, 0.45, 0.13)
 	_multi(node, _mesh_for("trunk"), trunks_dark, MK.mat(Color(0.25, 0.16, 0.1), 1.0))
 	_multi(node, _mesh_for("trunk"), trunks_white, MK.mat(Color(0.86, 0.85, 0.8), 0.9))
 	_multi(node, _mesh_for("pine"), pines, MK.mat(pine_color, 1.0))

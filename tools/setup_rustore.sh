@@ -4,14 +4,14 @@
 set -u
 WORK=$(mktemp -d)
 mkdir -p addons
-for repo in rustore-godot-review-example rustore-godot-appupdate-example rustore-godot-update-example; do
+for repo in rustore-godot-review-example rustore-godot-appupdate-example; do
   if git clone --depth 1 "https://gitflic.ru/project/rustore/$repo.git" "$WORK/$repo"; then
     echo "== $repo"
     (cd "$WORK/$repo" && find . -maxdepth 6 \( -name '*.aar' -o -name 'plugin.cfg' -o -name '*.gdap' -o -name '*.zip' -o -name '*.gd' \) | head -60)
     while IFS= read -r cfg; do
       dir=$(dirname "$cfg")
       case "$(basename "$dir")" in
-        RuStore*) cp -rn "$dir" addons/ ;;
+        RuStore*) [ -d "addons/$(basename "$dir")" ] || cp -r "$dir" addons/ ;;
       esac
     done < <(find "$WORK/$repo" -name plugin.cfg)
   fi

@@ -129,7 +129,7 @@ func _exit_vehicle() -> void:
 	var from_salon := mode == "salon"
 	if from_salon:
 		camper.door_open = true
-	var local := Vector3(-2.1, 0.0, 0.25) if from_salon else Vector3(2.1, 0.0, 1.5)
+	var local := Vector3(-3.4, 0.0, 0.25) if from_salon else Vector3(3.4, 0.0, 1.5)
 	var pos: Vector3 = camper.global_transform * local
 	pos.y = 0.05
 	player.global_position = pos

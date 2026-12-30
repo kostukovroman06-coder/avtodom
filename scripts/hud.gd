@@ -55,8 +55,8 @@ func _ready() -> void:
 	add_child(info)
 	toast = _label(28)
 	toast.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	toast.offset_top = 92
-	toast.offset_bottom = 140
+	toast.offset_top = 112
+	toast.offset_bottom = 160
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(toast)
 

@@ -58,7 +58,7 @@ jobs:
       - name: Проверка игры и снимки
         continue-on-error: true
         run: |
-          SHOTS_DIR="$PWD/ci/shots" timeout 420 xvfb-run -a -s "-screen 0 1600x720x24" \
+          SHOTS_DIR="$PWD/ci/shots" timeout 600 xvfb-run -a -s "-screen 0 1600x720x24" \
             godot --path . --rendering-method gl_compatibility --audio-driver Dummy \
             --resolution 1600x720 -- --autotest > ci/test.log 2>&1
           echo "exit=$?" >> ci/test.log

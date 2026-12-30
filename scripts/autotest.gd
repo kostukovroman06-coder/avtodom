@@ -37,6 +37,23 @@ func _tap(area_action: String) -> bool:
 			return true
 	return false
 
+# Средняя яркость участка дороги перед машиной.
+func _road_light() -> float:
+	await RenderingServer.frame_post_draw
+	var img: Image = get_viewport().get_texture().get_image()
+	var p: Vector3 = game.camper.global_transform * Vector3(0.0, 0.0, 12.0)
+	var c: Vector2 = game.camera.unproject_position(p)
+	var k: Vector2 = Vector2(img.get_size()) / get_viewport().get_visible_rect().size
+	var sum := 0.0
+	var n := 0
+	for dx in range(-40, 41, 8):
+		for dy in range(-16, 17, 4):
+			var x := clampi(int((c.x + dx) * k.x), 0, img.get_width() - 1)
+			var y := clampi(int((c.y + dy) * k.y), 0, img.get_height() - 1)
+			sum += img.get_pixel(x, y).get_luminance()
+			n += 1
+	return sum / n
+
 func _run() -> void:
 	var camper = game.camper
 	State.new_game()
@@ -96,6 +113,47 @@ func _run() -> void:
 	game._set_mode("driver")
 	await _wait(4.0)
 	await _shot("7_night")
+
+	# Фары должны заметно освещать дорогу впереди.
+	game.weather.set_kind(0)
+	game._place_camper(3000.0, 1.9)
+	game._set_mode("chase")
+	camper.lights = 0
+	await _wait(5.0)
+	var dark: float = await _road_light()
+	camper.lights = 2
+	await _wait(1.0)
+	var lit: float = await _road_light()
+	await _shot("8_headlights")
+	_check(lit > dark + 0.06, "фары освещают дорогу: %.3f -> %.3f" % [dark, lit])
+
+	# Ремонт колеса: все шесть шагов нажатиями снаружи.
+	State.hour = 12.0
+	camper.lights = 0
+	camper.handbrake = true
+	camper.gear = 0
+	game._exit_vehicle()
+	State.flat_wheel = 0
+	State.repair_stage = 0
+	await _wait(1.0)
+	var front: Vector3 = camper.global_transform * Vector3(3.2, 0.0, 4.6)
+	game.player.global_position = Vector3(front.x, 0.05, front.z)
+	var to_car: Vector3 = camper.global_position - front
+	game.yaw = atan2(-to_car.x, -to_car.z)
+	game.pitch = -0.2
+	camper.act("hood")
+	await _wait(2.0)
+	await _shot("9_repair")
+	for i in range(6):
+		_tap("wheel:0")
+		await _wait(0.2)
+	_check(State.flat_wheel == -1, "колесо меняется за 6 нажатий")
+
+	# Вид на телефоне с сенсорными кнопками.
+	game.hud.touch = true
+	game._set_mode("driver")
+	await _wait(1.0)
+	await _shot("10_phone")
 	print("FPS ", Engine.get_frames_per_second())
 	print("AUTOTEST DONE, failures=", failures)
 	get_tree().quit(1 if failures > 0 else 0)
