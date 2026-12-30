@@ -1,0 +1,61 @@
+Cloning into '/tmp/tmp.hsnn0ZpxfK/rustore-godot-review-example'...
+== rustore-godot-review-example
+./godot_example/addons/RuStoreGodotCore/RuStoreFeatureAvailabilityResult.gd
+./godot_example/addons/RuStoreGodotCore/plugin.cfg
+./godot_example/addons/RuStoreGodotCore/plugin.gd
+./godot_example/addons/RuStoreGodotCore/RuStoreGodotCore.gd
+./godot_example/addons/RuStoreGodotCore/RuStoreError.gd
+./godot_example/addons/RuStoreGodotCore/RuStoreGodotCore.aar
+./godot_example/addons/RuStoreGodotReview/plugin.cfg
+./godot_example/addons/RuStoreGodotReview/plugin.gd
+./godot_example/addons/RuStoreGodotReview/RuStoreGodotReview.aar
+./godot_example/addons/RuStoreGodotReview/RuStoreGodotReview.gd
+./godot_example/src/loading.gd
+./godot_example/src/main.gd
+Cloning into '/tmp/tmp.hsnn0ZpxfK/rustore-godot-appupdate-example'...
+== rustore-godot-appupdate-example
+./godot_example/addons/RuStoreGodotAppUpdate/plugin.cfg
+./godot_example/addons/RuStoreGodotAppUpdate/RuStoreGodotAppUpdate.gd
+./godot_example/addons/RuStoreGodotAppUpdate/plugin.gd
+./godot_example/addons/RuStoreGodotAppUpdate/ERuStoreAppUpdateType.gd
+./godot_example/addons/RuStoreGodotAppUpdate/RuStoreInstallState.gd
+./godot_example/addons/RuStoreGodotAppUpdate/ERuStoreUpdateAvailability.gd
+./godot_example/addons/RuStoreGodotAppUpdate/RuStoreAppUpdateInfo.gd
+./godot_example/addons/RuStoreGodotAppUpdate/ERuStoreInstallErrorCode.gd
+./godot_example/addons/RuStoreGodotAppUpdate/ERuStoreInstallStatus.gd
+./godot_example/addons/RuStoreGodotAppUpdate/ERuStoreUpdateFlowResult.gd
+./godot_example/addons/RuStoreGodotAppUpdate/RuStoreGodotAppUpdate.aar
+./godot_example/addons/RuStoreGodotCore/RuStoreFeatureAvailabilityResult.gd
+./godot_example/addons/RuStoreGodotCore/plugin.cfg
+./godot_example/addons/RuStoreGodotCore/plugin.gd
+./godot_example/addons/RuStoreGodotCore/RuStoreGodotCore.gd
+./godot_example/addons/RuStoreGodotCore/RuStoreError.gd
+./godot_example/addons/RuStoreGodotCore/RuStoreGodotCore.aar
+./godot_example/src/loading.gd
+./godot_example/src/main.gd
+RUSTORE OK: "res://addons/RuStoreGodotAppUpdate/plugin.cfg", "res://addons/RuStoreGodotCore/plugin.cfg", "res://addons/RuStoreGodotReview/plugin.cfg"
+addons
+addons/RuStoreGodotAppUpdate
+addons/RuStoreGodotAppUpdate/plugin.cfg
+addons/RuStoreGodotAppUpdate/RuStoreGodotAppUpdate.gd
+addons/RuStoreGodotAppUpdate/plugin.gd
+addons/RuStoreGodotAppUpdate/ERuStoreAppUpdateType.gd
+addons/RuStoreGodotAppUpdate/RuStoreInstallState.gd
+addons/RuStoreGodotAppUpdate/ERuStoreUpdateAvailability.gd
+addons/RuStoreGodotAppUpdate/RuStoreAppUpdateInfo.gd
+addons/RuStoreGodotAppUpdate/ERuStoreInstallErrorCode.gd
+addons/RuStoreGodotAppUpdate/ERuStoreInstallStatus.gd
+addons/RuStoreGodotAppUpdate/ERuStoreUpdateFlowResult.gd
+addons/RuStoreGodotAppUpdate/RuStoreGodotAppUpdate.aar
+addons/RuStoreGodotCore
+addons/RuStoreGodotCore/RuStoreFeatureAvailabilityResult.gd
+addons/RuStoreGodotCore/plugin.cfg
+addons/RuStoreGodotCore/plugin.gd
+addons/RuStoreGodotCore/RuStoreGodotCore.gd
+addons/RuStoreGodotCore/RuStoreError.gd
+addons/RuStoreGodotCore/RuStoreGodotCore.aar
+addons/RuStoreGodotReview
+addons/RuStoreGodotReview/plugin.cfg
+addons/RuStoreGodotReview/plugin.gd
+addons/RuStoreGodotReview/RuStoreGodotReview.aar
+addons/RuStoreGodotReview/RuStoreGodotReview.gd

@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+SHOT 1_cab
+PASS автодом стоит на колёсах, y=0.43
+PASS зажигание нажимается в кабине
+PASS передача D нажимается, gear=3
+PASS ручник снимается нажатием
+скорость 45.4 км/ч, пройдено 40.0 м, высота 0.43
+PASS машина едет вперёд
+SHOT 2_driving
+SHOT 3_chase
+PASS машина тормозит, 0.2 км/ч
+SHOT 4_salon
+SHOT 5_outside
+SHOT 6_gas
+SHOT 7_night
+SHOT 8_headlights
+PASS фары освещают дорогу: 0.098 -> 0.521
+SHOT 9_repair
+PASS колесо меняется за 6 нажатий
+SHOT 10_phone
+FPS 1.0
+AUTOTEST DONE, failures=0
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+exit=0

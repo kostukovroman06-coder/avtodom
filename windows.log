@@ -1,0 +1,98 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreAppUpdateType.gdc[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreInstallErrorCode.gdc[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreInstallStatus.gdc[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreUpdateAvailability.gdc[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreUpdateFlowResult.gdc[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/plugin.gdc[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/RuStoreAppUpdateInfo.gdc[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/RuStoreGodotAppUpdate.gdc[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/RuStoreInstallState.gdc[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/plugin.gdc[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/RuStoreError.gdc[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/RuStoreFeatureAvailabilityResult.gdc[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/RuStoreGodotCore.gdc[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotReview/plugin.gdc[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotReview/RuStoreGodotReview.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://data/route.json[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://scripts/autotest.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://scripts/camper.gdc[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://scripts/hud.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gdc[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://scripts/meshkit.gdc[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://scripts/route.gdc[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://scripts/rustore.gdc[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://scripts/sound.gdc[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://scripts/state.gdc[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://scripts/traffic.gdc[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://scripts/weather.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://scripts/world.gdc[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://icon.svg.import[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreAppUpdateType.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreInstallErrorCode.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreInstallStatus.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreUpdateAvailability.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/ERuStoreUpdateFlowResult.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/plugin.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/RuStoreAppUpdateInfo.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/RuStoreGodotAppUpdate.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotAppUpdate/RuStoreInstallState.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/plugin.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/RuStoreError.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/RuStoreFeatureAvailabilityResult.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotCore/RuStoreGodotCore.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotReview/plugin.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://addons/RuStoreGodotReview/RuStoreGodotReview.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scenes/main.tscn.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/autotest.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/camper.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/hud.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/meshkit.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/route.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/rustore.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/sound.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/state.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/traffic.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/weather.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/world.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://icon.svg[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+cannot connect to daemon at tcp:5037: Connection refused
+Processing config: /etc/nsisconf.nsh
+Processing script file: "installer/installer.nsi" (UTF8)
+
+Processed 1 file, writing output (x86-unicode):
+
+Output: "../build/avtodom-setup.exe"
+Install: 4 pages (256 bytes), 1 section (4120 bytes), 387 instructions (10836 bytes), 189 strings (6518 bytes), 1 language table (302 bytes).
+Uninstall: 2 pages (192 bytes), 1 section (4120 bytes), 54 instructions (1512 bytes), 101 strings (2820 bytes), 1 language table (250 bytes).
+Datablock optimizer saved 26498 bytes (~0.0%).
+
+Using lzma (compress whole) compression.
+
+EXE header size:              134144 / 121344 bytes
+Install code:                          (20448 bytes)
+Install data:                          (109356966 bytes)
+Uninstall code+data:                   (21210 bytes)
+Compressed data:            27120511 / 109398624 bytes
+CRC (0xFACF97D3):                  4 / 4 bytes
+
+Total size:                 27254659 / 109519972 bytes (24.8%)
